@@ -42,9 +42,15 @@ def login():
         session.permanent = True
         session["user_id"] = usuario.id_usuario
         registrar_evento("Inició sesión", "Acceso al sistema", usuario=usuario)
-        destino = request.args.get("next") or url_for("dashboard.index")
-        return redirect(destino)
+        return redirect(_destino_seguro(request.args.get("next")))
     return render_template("login.html")
+
+
+def _destino_seguro(destino):
+    """Evita redirección abierta: solo se aceptan rutas internas relativas (ej. /tickets/)."""
+    if destino and destino.startswith("/") and not destino.startswith("//") and "\\" not in destino:
+        return destino
+    return url_for("dashboard.index")
 
 
 @bp.route("/logout", methods=["POST"])
