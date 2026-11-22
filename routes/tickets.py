@@ -112,6 +112,9 @@ def _parse_fecha(valor):
     if not valor:
         return None
     try:
-        return datetime.strptime(valor, "%Y-%m-%d").date()
+        fecha = datetime.strptime(valor, "%Y-%m-%d").date()
     except ValueError:
         raise ValidacionError("La fecha límite no tiene un formato válido (AAAA-MM-DD).")
+    if fecha < date.today():
+        raise ValidacionError("La fecha límite no puede ser anterior a la fecha actual.")
+    return fecha
