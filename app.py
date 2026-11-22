@@ -1,12 +1,19 @@
 """Punto de entrada de VulneraTrack (Flask).
 
-Ejecutar:
+Ejecutar en desarrollo:
     python seed.py      # crea la BD y carga datos de prueba
     python app.py       # inicia el servidor en http://127.0.0.1:5000
-"""
-from flask import Flask, render_template
 
-from config import Config
+En producción NO use `python app.py`; use un servidor WSGI (ver wsgi.py):
+    gunicorn wsgi:app            (Linux / contenedor)
+    waitress-serve wsgi:app      (Windows)
+"""
+from datetime import datetime, timezone
+
+from flask import Flask, jsonify, render_template
+from sqlalchemy import text
+
+from config import config_por_ambiente
 from models import db
 from security import cargar_usuario, csrf_token, puede, verificar_csrf
 
@@ -18,8 +25,9 @@ ETIQUETAS = {
 }
 
 
-def create_app(config_class=Config):
+def create_app(config_class=None):
     app = Flask(__name__)
+    config_class = config_class or config_por_ambiente()
     app.config.from_object(config_class)
     db.init_app(app)
 
@@ -57,7 +65,28 @@ def create_app(config_class=Config):
         resp.headers.setdefault("Referrer-Policy", "same-origin")
         return resp
 
-    app.jinja_env.globals.update(csrf_token=csrf_token, puede=puede)
+    app.jinja_env.globals.update(
+        csrf_token=csrf_token, puede=puede,
+        app_version=app.config["APP_VERSION"], app_env=app.config["APP_ENV"],
+    )
+
+    @app.get("/health")
+    def _health():
+        """Verificación de salud usada por CI/CD, Docker y la plataforma de despliegue."""
+        try:
+            db.session.execute(text("SELECT 1"))
+            estado_bd = "ok"
+        except Exception:  # pragma: no cover
+            estado_bd = "error"
+        codigo = 200 if estado_bd == "ok" else 503
+        return jsonify(
+            status="ok" if codigo == 200 else "degradado",
+            app="VulneraTrack",
+            version=app.config["APP_VERSION"],
+            ambiente=app.config["APP_ENV"],
+            base_datos=estado_bd,
+            hora_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        ), codigo
     app.jinja_env.filters["etq"] = lambda v: ETIQUETAS.get(v, v) if v else ""
     app.jinja_env.filters["css"] = lambda v: (v or "").lower().replace(" ", "-")
 
@@ -85,4 +114,4 @@ app = create_app()
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    app.run(debug=app.config["DEBUG"], host=app.config["HOST"], port=app.config["PORT"])

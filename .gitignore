@@ -1,8 +1,42 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Entornos virtuales (las dependencias se instalan con pip install -r requirements.txt)
 .venv/
 venv/
+env/
+
+# Bases de datos locales y respaldos
 *.db
-.pytest_cache/
-instance/
+*.sqlite
+*.sqlite3
+backups/
+*.sql.gz
+
+# Secretos y configuración local (solo se versiona .env.example)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Herramientas
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+instance/
+
+# Sistema operativo / editores / temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+*.log
+~$*

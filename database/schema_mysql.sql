@@ -12,8 +12,10 @@ DROP DATABASE IF EXISTS vulneratrack;
 CREATE DATABASE vulneratrack CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE vulneratrack;
 
--- Usuario de aplicación (ajuste la contraseña si lo desea)
-CREATE USER IF NOT EXISTS 'vt_user'@'localhost' IDENTIFIED BY 'vt_pass';
+-- Usuario de aplicación.
+-- IMPORTANTE: reemplace CAMBIAR_ESTA_PASSWORD por una contraseña segura ANTES de ejecutar
+-- y use esa misma contraseña en DATABASE_URL (archivo .env). No suba la contraseña real al repositorio.
+CREATE USER IF NOT EXISTS 'vt_user'@'localhost' IDENTIFIED BY 'CAMBIAR_ESTA_PASSWORD';
 GRANT SELECT, INSERT, UPDATE, DELETE ON vulneratrack.* TO 'vt_user'@'localhost';
 FLUSH PRIVILEGES;
 

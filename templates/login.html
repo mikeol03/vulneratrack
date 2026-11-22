@@ -22,7 +22,10 @@
       <button class="btn btn-block" type="submit" id="btn-login">Iniciar Sesión</button>
     </form>
     <a class="olvido" href="{{ url_for('auth.recuperar') }}">¿Olvidó su contraseña?</a>
+    {% if config.MOSTRAR_CREDENCIALES_DEMO %}
     <div class="cred-demo">Entorno de pruebas · <code>admin@vulneratrack.local</code> / <code>Admin123!</code> (ver README para más usuarios)</div>
+    {% endif %}
+    <div class="version-app">v{{ app_version }}{% if app_env != 'production' %} · {{ app_env }}{% endif %}</div>
   </div>
 </div>
 </body>
