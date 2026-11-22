@@ -1,0 +1,25 @@
+# Despliegue en Render (https://render.com) como "Blueprint".
+# Render lee este archivo, crea el servicio web y genera SECRET_KEY automáticamente.
+# Nota: en el plan gratuito el disco es efímero; la BD SQLite se recrea con datos demo
+# en cada despliegue (suficiente para la demostración del curso).
+services:
+  - type: web
+    name: vulneratrack
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed.py && gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
+    healthCheckPath: /health
+    autoDeploy: false            # el despliegue lo dispara el pipeline de GitHub Actions
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: MOSTRAR_CREDENCIALES_DEMO
+        value: "1"

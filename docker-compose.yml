@@ -1,0 +1,39 @@
+# Ambiente QA/Producción local con contenedores: app + MySQL 8
+#   1) cp .env.example .env   (y cambie SECRET_KEY, MYSQL_ROOT_PASSWORD, MYSQL_PASSWORD)
+#   2) docker compose up -d --build
+#   3) http://localhost:8000   ·   salud: http://localhost:8000/health
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: vulneratrack
+      MYSQL_USER: vt_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Defina MYSQL_PASSWORD en .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Defina MYSQL_ROOT_PASSWORD en .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: vulneratrack:${VT_VERSION:-1.0.0}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY en .env}
+      DATABASE_URL: mysql+pymysql://vt_user:${MYSQL_PASSWORD}@db:3306/vulneratrack
+      SESSION_COOKIE_SECURE: "0"          # 1 si se publica detrás de HTTPS
+      MOSTRAR_CREDENCIALES_DEMO: "1"
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql_data:
