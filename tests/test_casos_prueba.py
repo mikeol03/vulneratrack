@@ -428,3 +428,11 @@ def test_nf05_rendimiento_basico(admin):
         dt = time.perf_counter() - t0
         print(f"{ruta}: {dt * 1000:.0f} ms")
         assert r.status_code == 200 and dt < 1.5, (ruta, dt)
+
+
+def test_cp41_cvss_valor_especial_nan(admin):
+    """CP-41 (condición especial): un CVSS 'NaN' en el CSV debe rechazarse sin error 500."""
+    datos = b"codigo_cve,titulo,descripcion,puntaje_cvss,direccion_ip\nCVE-2026-7780,Valor NaN,,NaN,192.168.1.20\n"
+    r = _subir(admin, "nan.csv", datos)
+    assert r.status_code == 200
+    assert "0 de 1 hallazgos registrados, 1 rechazados" in r.text
