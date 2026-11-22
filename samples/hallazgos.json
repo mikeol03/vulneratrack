@@ -1,0 +1,7 @@
+{
+  "hallazgos": [
+    {"codigo_cve": "CVE-2026-7001", "titulo": "Jenkins - RCE por script console expuesta", "descripcion": "Consola sin autenticación", "puntaje_cvss": 9.8, "nombre_host": "srv-app-01"},
+    {"codigo_cve": "CVE-2026-7002", "titulo": "Directorio listable en servidor web", "descripcion": "Indexes habilitado", "puntaje_cvss": 4.3, "direccion_ip": "192.168.1.20"},
+    {"codigo_cve": "CVE-2026-7003", "titulo": "Puntaje inválido en JSON", "descripcion": "Debe rechazarse", "puntaje_cvss": 15, "direccion_ip": "192.168.1.20"}
+  ]
+}

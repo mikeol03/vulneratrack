@@ -1,0 +1,29 @@
+{% from "_iconos.html" import icono %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar Sesión · VulneraTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="login-bg">
+  <div class="login-card">
+    <div class="logo"><span style="width:58px;display:inline-flex">{{ icono('escudo', '#8b6cff') }}</span><span>Vulnera<b>Track</b></span></div>
+    <h2>Iniciar Sesión</h2>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}<div class="alertas">{% for cat, msg in mensajes %}<div class="alerta alerta-{{ cat }}" role="alert" id="msg-login">{{ msg }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <form method="post" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="campo-ico">{{ icono('correo') }}<input type="email" name="email" id="email" placeholder="Correo Electrónico" value="{{ email or '' }}" autocomplete="username" maxlength="120"></div>
+      <div class="campo-ico">{{ icono('candado') }}<input type="password" name="password" id="password" placeholder="Contraseña" autocomplete="current-password" maxlength="128"></div>
+      <button class="btn btn-block" type="submit" id="btn-login">Iniciar Sesión</button>
+    </form>
+    <a class="olvido" href="{{ url_for('auth.recuperar') }}">¿Olvidó su contraseña?</a>
+    <div class="cred-demo">Entorno de pruebas · <code>admin@vulneratrack.local</code> / <code>Admin123!</code> (ver README para más usuarios)</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Activos{% endblock %}
+{% block contenido %}
+<div class="topbar">
+  <h1>Módulo de Inventario de Activos</h1>
+</div>
+<div class="panel">
+  <div class="topbar">
+    <form class="buscador" method="get">
+      <input type="search" name="q" value="{{ q }}" placeholder="Buscar por hostname, IP, SO o criticidad…" aria-label="Buscar activos">
+      <button class="btn btn-sec" type="submit">Buscar</button>
+      {% if q %}<a class="btn btn-link" href="{{ url_for('activos.lista') }}">Limpiar</a>{% endif %}
+    </form>
+    {% if puede('activos.editar') %}
+    <a class="btn" id="btn-nuevo-activo" href="{{ url_for('activos.nuevo') }}">{{ icono('mas') }} Registrar Nuevo Activo</a>
+    {% endif %}
+  </div>
+  <div class="tabla-wrap">
+  <table class="tabla" id="tabla-activos">
+    <thead><tr><th>ID</th><th>Hostname</th><th>Dirección IP</th><th>Sistema Operativo</th><th>Criticidad</th><th>Tickets abiertos</th>{% if puede('activos.editar') %}<th>Acciones</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for a in activos %}
+      <tr>
+        <td>{{ a.codigo }}</td>
+        <td>{{ a.nombre_host }}</td>
+        <td>{{ a.direccion_ip }}</td>
+        <td>{{ a.sistema_operativo }}</td>
+        <td><span class="badge b-{{ a.criticidad | css }}">{{ a.criticidad | etq }}</span></td>
+        <td>{{ a.tickets | rejectattr('estado', 'in', ['Verificada', 'Riesgo Aceptado']) | list | length }}</td>
+        {% if puede('activos.editar') %}
+        <td style="white-space:nowrap">
+          <a class="btn btn-sec btn-sm" href="{{ url_for('activos.editar', id_activo=a.id_activo) }}">Editar</a>
+          {% if puede('activos.eliminar') %}
+          <form method="post" action="{{ url_for('activos.eliminar', id_activo=a.id_activo) }}" style="display:inline" data-confirmar="¿Eliminar el activo {{ a.codigo }} ({{ a.nombre_host }})?">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button class="btn btn-peligro btn-sm" type="submit">Eliminar</button>
+          </form>
+          {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="vacio" id="sin-resultados">No se encontraron activos{% if q %} que coincidan con “{{ q }}”{% endif %}.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="sub" style="margin-top:10px">{{ activos | length }} activo(s)</p>
+</div>
+{% endblock %}

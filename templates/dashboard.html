@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard{% endblock %}
+{% block contenido %}
+<div class="topbar">
+  <h1>Dashboard General de Riesgo</h1>
+  <span class="sub">Actualizado: <span id="m-actualizado">{{ m.actualizado }}</span> · se refresca cada 30 s</span>
+</div>
+
+<div class="grid kpis">
+  <div class="panel kpi"><div class="ico">{{ icono('escudo', '#8b6cff') }}</div><div><div class="lbl">Vulnerabilidades abiertas</div><div class="val" id="m-abiertas">{{ m.abiertas }}</div></div></div>
+  <div class="panel kpi"><div class="ico" style="background:rgba(229,72,77,.15)">{{ icono('alerta', '#e5484d') }}</div><div><div class="lbl">Críticas abiertas</div><div class="val" id="m-criticas">{{ m.criticas }}</div></div></div>
+  <div class="panel kpi"><div class="ico">{{ icono('reloj', '#a58cff') }}</div><div><div class="lbl">MTTR promedio</div><div class="val"><span id="m-mttr">{{ m.mttr_horas }}</span> <small style="font-size:1rem">hrs</small></div></div></div>
+  <div class="panel kpi"><div class="ico" style="background:rgba(63,167,255,.15)">{{ icono('monitor', '#3fa7ff') }}</div><div><div class="lbl">Activos monitoreados</div><div class="val" id="m-activos">{{ m.activos }}</div></div></div>
+</div>
+
+<div class="grid dos">
+  <div class="panel">
+    <h3>Distribución por Severidad CVSS <span class="sub">(tickets abiertos)</span></h3>
+    <div class="donut-wrap">
+      <svg id="donut" width="190" height="190" viewBox="0 0 42 42" role="img" aria-label="Distribución por severidad"></svg>
+      <ul class="leyenda" id="leyenda"></ul>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Top 5 Activos Más Vulnerables</h3>
+    <div class="barras" id="barras"></div>
+    <div class="etq-barras" id="etq-barras"></div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:16px">
+  <h3>Abiertas vs. cerradas</h3>
+  <p class="sub">Abiertas: <b id="m-abiertas2">{{ m.abiertas }}</b> · Cerradas (Verificada / Riesgo Aceptado): <b id="m-cerradas">{{ m.cerradas }}</b> · Vencidas por SLA: <b id="m-vencidos" style="color:#ff8a8e">{{ m.vencidos }}</b></p>
+  <div class="estado-bar" id="estado-bar"></div>
+  <div class="sub" id="estado-leyenda" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.VT_METRICAS = {{ m | tojson }};
+  VT.dashboard("{{ url_for('dashboard.api_metricas') }}");
+</script>
+{% endblock %}

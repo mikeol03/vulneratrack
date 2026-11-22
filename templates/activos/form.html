@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar' if activo else 'Nuevo' }} activo{% endblock %}
+{% block contenido %}
+<div class="topbar"><h1>{{ 'Editar activo ' ~ activo.codigo if activo else 'Registrar nuevo activo' }}</h1></div>
+<div class="panel" style="max-width:760px">
+  <form method="post" id="form-activo">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="fila">
+      <div><label for="nombre_host">Hostname *</label><input id="nombre_host" name="nombre_host" value="{{ form.get('nombre_host', '') }}" required maxlength="100"></div>
+      <div><label for="direccion_ip">Dirección IP *</label><input id="direccion_ip" name="direccion_ip" value="{{ form.get('direccion_ip', '') }}" required placeholder="192.168.1.10"></div>
+      <div><label for="sistema_operativo">Sistema operativo *</label><input id="sistema_operativo" name="sistema_operativo" value="{{ form.get('sistema_operativo', '') }}" required maxlength="100"></div>
+      <div><label for="criticidad">Criticidad *</label>
+        <select id="criticidad" name="criticidad" required>
+          <option value="">— Seleccione —</option>
+          {% for c in criticidades %}<option value="{{ c }}" {{ 'selected' if form.get('criticidad') == c }}>{{ c | etq }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="btn" type="submit" id="btn-guardar">Guardar</button>
+      <a class="btn btn-sec" href="{{ url_for('activos.lista') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

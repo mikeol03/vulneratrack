@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo ticket{% endblock %}
+{% block contenido %}
+<div class="topbar"><h1>Nuevo ticket de remediación</h1></div>
+<div class="panel" style="max-width:760px">
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="id_activo">Activo *</label>
+    <select id="id_activo" name="id_activo" required><option value="">— Seleccione —</option>
+      {% for a in activos %}<option value="{{ a.id_activo }}">{{ a.codigo }} · {{ a.nombre_host }} ({{ a.direccion_ip }})</option>{% endfor %}
+    </select>
+    <label for="id_vulnerabilidad">Vulnerabilidad *</label>
+    <select id="id_vulnerabilidad" name="id_vulnerabilidad" required><option value="">— Seleccione —</option>
+      {% for v in vulns %}<option value="{{ v.id_vulnerabilidad }}">{{ v.codigo_cve }} · {{ v.titulo }} (CVSS {{ v.puntaje_cvss }} {{ v.nivel_severidad | etq }})</option>{% endfor %}
+    </select>
+    <div class="fila">
+      <div><label for="id_tecnico_asignado">Técnico asignado (opcional)</label>
+        <select id="id_tecnico_asignado" name="id_tecnico_asignado"><option value="">Sin asignar</option>
+          {% for t in tecnicos %}<option value="{{ t.id_usuario }}">{{ t.nombre_completo }}</option>{% endfor %}
+        </select></div>
+      <div><label for="fecha_limite">Fecha límite (vacío = SLA por severidad)</label><input type="date" id="fecha_limite" name="fecha_limite"></div>
+    </div>
+    <div class="acciones"><button class="btn" type="submit">Crear ticket</button><a class="btn btn-sec" href="{{ url_for('tickets.tablero') }}">Cancelar</a></div>
+  </form>
+  <p class="sub">SLA por defecto: Crítica 3 días · Alta 7 días · Media 30 días · Baja 90 días.</p>
+</div>
+{% endblock %}

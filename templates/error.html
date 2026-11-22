@@ -1,0 +1,9 @@
+{% extends "base.html" if g.usuario else "error_simple.html" %}
+{% block titulo %}Error {{ codigo }}{% endblock %}
+{% block contenido %}
+<div class="panel centro" style="max-width:560px;margin:60px auto">
+  <h1 style="font-size:3rem;color:var(--primario-2)">{{ codigo }}</h1>
+  <p id="msg-error">{{ mensaje }}</p>
+  <a class="btn" href="{{ url_for('auth.index') }}">Volver al inicio</a>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+codigo_cve,titulo,descripcion,puntaje_cvss,direccion_ip
+CVE-2026-6001,Límite 0.0,Severidad Ninguna,0.0,192.168.1.40
+CVE-2026-6002,Límite 0.1,Severidad Baja,0.1,192.168.1.40
+CVE-2026-6003,Límite 3.9,Severidad Baja,3.9,192.168.1.40
+CVE-2026-6004,Límite 4.0,Severidad Media,4.0,192.168.1.40
+CVE-2026-6005,Límite 6.9,Severidad Media,6.9,192.168.1.40
+CVE-2026-6006,Límite 7.0,Severidad Alta,7.0,192.168.1.40
+CVE-2026-6007,Límite 8.9,Severidad Alta,8.9,192.168.1.40
+CVE-2026-6008,Límite 9.0,Severidad Crítica,9.0,192.168.1.40
+CVE-2026-6009,Límite 10.0,Severidad Crítica,10.0,192.168.1.40
+CVE-2026-6010,Límite 10.1,Debe rechazarse,10.1,192.168.1.40

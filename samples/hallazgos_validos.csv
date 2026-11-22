@@ -1,0 +1,5 @@
+codigo_cve,titulo,descripcion,puntaje_cvss,direccion_ip
+CVE-2026-1111,Apache HTTP Server - path traversal,Acceso a archivos fuera del DocumentRoot,9.1,192.168.1.20
+CVE-2026-2222,OpenSSH - enumeración de usuarios,Respuesta diferenciada en autenticación,5.3,192.168.1.10
+CVE-2026-3333,SMBv1 habilitado,Protocolo obsoleto activo,7.5,192.168.1.30
+CVE-2026-4444,Certificado TLS autofirmado,Certificado no emitido por CA confiable,2.6,192.168.1.60

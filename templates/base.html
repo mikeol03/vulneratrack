@@ -1,0 +1,49 @@
+{% from "_iconos.html" import icono %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}VulneraTrack{% endblock %} · VulneraTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+<body>
+{% set seccion = request.blueprint %}
+<div class="app">
+  <aside class="sidebar">
+    <a class="marca" href="{{ url_for('dashboard.index') }}">{{ icono('escudo', '#8b6cff') | safe }}<span>Vulnera<b>Track</b></span></a>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard.index') }}" class="{{ 'activo' if seccion == 'dashboard' }}">{{ icono('casa') }}Dashboard</a>
+      <a href="{{ url_for('activos.lista') }}" class="{{ 'activo' if seccion == 'activos' }}">{{ icono('servidor') }}Activos</a>
+      {% if puede('hallazgos.registrar') %}
+      <a href="{{ url_for('hallazgos.index') }}" class="{{ 'activo' if seccion == 'hallazgos' }}">{{ icono('alerta') }}Hallazgos</a>
+      {% endif %}
+      <a href="{{ url_for('tickets.tablero') }}" class="{{ 'activo' if seccion == 'tickets' }}">{{ icono('ticket') }}Tickets</a>
+      {% if puede('reportes.ver') %}
+      <a href="{{ url_for('reportes.index') }}" class="{{ 'activo' if seccion == 'reportes' }}">{{ icono('reporte') }}Reportes</a>
+      {% endif %}
+      {% if puede('usuarios.gestionar') %}
+      <a href="{{ url_for('usuarios.lista') }}" class="{{ 'activo' if seccion == 'usuarios' }}">{{ icono('usuarios') }}Usuarios</a>
+      {% endif %}
+    </nav>
+    <div class="perfil">
+      <div class="avatar">{{ g.usuario.nombre_completo[:1] }}</div>
+      <div><b>{{ g.usuario.rol | etq }}</b><small>{{ g.usuario.nombre_completo }}</small></div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="btn-link" title="Cerrar sesión" aria-label="Cerrar sesión" style="width:22px">{{ icono('salir') }}</button>
+      </form>
+    </div>
+  </aside>
+  <main class="contenido">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}<div class="alertas">{% for cat, msg in mensajes %}<div class="alerta alerta-{{ cat }}" role="alert">{{ msg }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

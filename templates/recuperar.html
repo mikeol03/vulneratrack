@@ -1,0 +1,25 @@
+{% from "_iconos.html" import icono %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recuperar contraseña · VulneraTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="login-bg">
+  <div class="login-card">
+    <div class="logo"><span style="width:58px;display:inline-flex">{{ icono('escudo', '#8b6cff') }}</span><span>Vulnera<b>Track</b></span></div>
+    <h2>Recuperar contraseña</h2>
+    <p class="sub" style="text-align:center">Ingrese su correo. Por seguridad, el restablecimiento lo realiza el Administrador del sistema.</p>
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="campo-ico">{{ icono('correo') }}<input type="email" name="email" placeholder="Correo Electrónico" required maxlength="120"></div>
+      <button class="btn btn-block" type="submit">Enviar solicitud</button>
+    </form>
+    <a class="olvido" href="{{ url_for('auth.login') }}">← Volver a Iniciar Sesión</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+codigo_cve,titulo,descripcion,puntaje_cvss,direccion_ip
+CVE-2026-5551,Hallazgo válido de control,Debe registrarse,6.1,192.168.1.50
+CVE-2026-5552,Puntaje mayor a 10,Debe rechazarse,11.5,192.168.1.50
+CVE-2026-5553,Puntaje negativo,Debe rechazarse,-1,192.168.1.50
+CVE-2026-5554,Puntaje no numérico,Debe rechazarse,alto,192.168.1.50
+CVE-2026-5555,Activo inexistente,Debe rechazarse,5.0,10.99.99.99
+CVE-ABC,Formato CVE inválido,Debe rechazarse,5.0,192.168.1.50
+CVE-2026-5556,,Título vacío,5.0,192.168.1.50

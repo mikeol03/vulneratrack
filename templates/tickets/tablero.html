@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Tickets{% endblock %}
+{% block contenido %}
+<div class="topbar">
+  <h1>Tablero de Tickets de Remediación</h1>
+  <div class="acciones" style="margin:0">
+    {% if g.usuario.rol == 'Tecnico' %}
+      {% if request.args.get('mios') == '1' %}<a class="btn btn-sec" href="{{ url_for('tickets.tablero') }}">Ver todos</a>
+      {% else %}<a class="btn btn-sec" href="{{ url_for('tickets.tablero', mios=1) }}">Solo mis tickets</a>{% endif %}
+    {% endif %}
+    {% if puede('tickets.gestionar') %}<a class="btn" href="{{ url_for('tickets.nuevo') }}" id="btn-nuevo-ticket">{{ icono('mas') }} Nuevo Ticket</a>{% endif %}
+  </div>
+</div>
+<div class="kanban" id="kanban">
+  {% for estado, lista in columnas.items() %}
+  <section class="columna col-{{ estado | css }}" data-estado="{{ estado }}">
+    <h3>{{ estado | etq }} <span class="chip">{{ lista | length }}</span></h3>
+    {% for t in lista %}
+    {% set v = t.vulnerabilidad %}
+    <article class="tarjeta sev-{{ v.nivel_severidad | css }}" id="ticket-{{ t.id_ticket }}">
+      <a class="tit" href="{{ url_for('tickets.detalle', id_ticket=t.id_ticket) }}">Ticket #{{ '%03d' % t.id_ticket }}</a>
+      <div>{{ v.codigo_cve }}</div>
+      <div class="meta">{{ t.activo.nombre_host }}</div>
+      <div>Severidad: <span class="badge b-{{ v.nivel_severidad | css }}">{{ v.nivel_severidad | etq | upper }}</span></div>
+      {% if t.tecnico %}<div class="meta">Asignado a: {{ t.tecnico.nombre_completo }}</div>{% endif %}
+      {% if t.fecha_limite %}<div class="meta {{ 'vencido' if t.fecha_limite < hoy and t.estado not in ['Verificada','Riesgo Aceptado'] }}">Límite: {{ t.fecha_limite }}</div>{% endif %}
+      {% set siguientes = transiciones[t.estado] %}
+      {% if siguientes and puede('tickets.cambiar_estado') and (g.usuario.rol != 'Tecnico' or t.id_tecnico_asignado == g.usuario.id_usuario) and g.usuario.rol != 'CISO' %}
+      <form method="post" action="{{ url_for('tickets.estado', id_ticket=t.id_ticket) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="estado" value="{{ siguientes[0] }}">
+        <input type="hidden" name="volver" value="{{ url_for('tickets.tablero') }}">
+        <button class="btn btn-sm" type="submit">Cambiar a {{ siguientes[0] | etq }} →</button>
+      </form>
+      {% endif %}
+    </article>
+    {% else %}
+    <p class="sub centro">Sin tickets</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

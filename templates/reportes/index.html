@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes{% endblock %}
+{% block contenido %}
+<div class="topbar"><h1>Módulo de Auditoría y Reportes</h1></div>
+<div class="reportes">
+  <div class="panel">
+    <h3>Filtros de Fecha</h3>
+    <form method="get" id="form-filtros">
+      <label for="desde">Desde</label><input type="date" id="desde" name="desde" value="{{ desde }}">
+      <label for="hasta">Hasta</label><input type="date" id="hasta" name="hasta" value="{{ hasta }}">
+      <label for="q">Usuario / acción</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="ej. analista">
+      <div class="acciones"><button class="btn btn-sec" type="submit" style="width:100%;justify-content:center">Aplicar filtros</button></div>
+    </form>
+    <hr style="border-color:var(--borde);margin:18px 0">
+    {% set params = {'desde': desde, 'hasta': hasta, 'q': q} %}
+    <h3>Bitácora</h3>
+    <div style="display:grid;gap:8px">
+      <a class="btn" id="btn-pdf" href="{{ url_for('reportes.exportar', formato='pdf', **params) }}">📄 Exportar a PDF</a>
+      <a class="btn" id="btn-csv" href="{{ url_for('reportes.exportar', formato='csv', **params) }}">📊 Exportar a CSV</a>
+      <a class="btn btn-sec" href="{{ url_for('reportes.exportar', formato='imprimir', **params) }}" target="_blank">🖨 Vista imprimible</a>
+    </div>
+    <h3 style="margin-top:16px">Reporte de riesgo (tickets)</h3>
+    <div style="display:grid;gap:8px">
+      <a class="btn btn-sec" href="{{ url_for('reportes.exportar', formato='pdf', tipo='tickets') }}">📄 Tickets PDF</a>
+      <a class="btn btn-sec" href="{{ url_for('reportes.exportar', formato='csv', tipo='tickets') }}">📊 Tickets CSV</a>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="tabla-wrap">
+    <table class="tabla" id="tabla-bitacora">
+      <thead><tr><th>Timestamp (UTC)</th><th>Usuario</th><th>Acción Realizada</th><th>IP de Origen</th><th>Detalle</th></tr></thead>
+      <tbody>
+      {% for e in eventos %}
+        <tr><td style="white-space:nowrap">{{ e.fecha_registro.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ e.usuario_txt }}</td><td>{{ e.accion }}</td><td>{{ e.ip_origen }}</td><td>{{ e.detalle }}</td></tr>
+      {% else %}
+        <tr><td colspan="5" class="vacio" id="sin-eventos">No hay eventos registrados en el rango seleccionado.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p class="sub" style="margin-top:10px">{{ eventos | length }} evento(s)</p>
+  </div>
+</div>
+{% endblock %}

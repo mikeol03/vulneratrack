@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}Ticket #{{ t.id_ticket }}{% endblock %}
+{% block contenido %}
+{% set v = t.vulnerabilidad %}
+<div class="topbar">
+  <h1>Ticket #{{ '%03d' % t.id_ticket }} <span class="chip" id="estado-actual">{{ t.estado | etq }}</span></h1>
+  <a class="btn btn-sec" href="{{ url_for('tickets.tablero') }}">← Volver al tablero</a>
+</div>
+<div class="grid dos" style="margin-top:0">
+  <div class="panel">
+    <h3>Detalle</h3>
+    <dl class="dl">
+      <dt>Vulnerabilidad</dt><dd><b>{{ v.codigo_cve }}</b> — {{ v.titulo }}</dd>
+      <dt>CVSS / Severidad</dt><dd>{{ v.puntaje_cvss }} <span class="badge b-{{ v.nivel_severidad | css }}">{{ v.nivel_severidad | etq }}</span></dd>
+      <dt>Descripción</dt><dd>{{ v.descripcion or '—' }}</dd>
+      <dt>Activo</dt><dd>{{ t.activo.codigo }} · {{ t.activo.nombre_host }} ({{ t.activo.direccion_ip }}) <span class="badge b-{{ t.activo.criticidad | css }}">{{ t.activo.criticidad | etq }}</span></dd>
+      <dt>Técnico</dt><dd>{{ t.tecnico.nombre_completo if t.tecnico else 'Sin asignar' }}</dd>
+      <dt>Creación</dt><dd>{{ t.fecha_creacion.strftime('%Y-%m-%d %H:%M') }} UTC</dd>
+      <dt>Fecha límite</dt><dd class="{{ 'vencido' if t.fecha_limite and t.fecha_limite < hoy }}">{{ t.fecha_limite or '—' }}</dd>
+      {% if t.fecha_cierre %}<dt>Cierre</dt><dd>{{ t.fecha_cierre.strftime('%Y-%m-%d %H:%M') }} UTC</dd>{% endif %}
+    </dl>
+  </div>
+  <div class="panel">
+    {% if puede('tickets.cambiar_estado') %}
+    <h3>Cambiar estado</h3>
+    <p class="sub">Transiciones válidas desde “{{ t.estado | etq }}”: {{ transiciones[t.estado] | map('etq') | join(', ') or 'ninguna (estado final)' }}</p>
+    <form method="post" action="{{ url_for('tickets.estado', id_ticket=t.id_ticket) }}" id="form-estado">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="estado">Nuevo estado</label>
+      <select id="estado" name="estado">
+        {% for e in estados if e != t.estado %}<option value="{{ e }}">{{ e | etq }}{{ '' if e in transiciones[t.estado] else ' (no permitido)' }}</option>{% endfor %}
+      </select>
+      <label for="notas">Notas</label>
+      <textarea id="notas" name="notas" rows="2" placeholder="Justificación / evidencia de la acción"></textarea>
+      <div class="acciones"><button class="btn" type="submit" id="btn-cambiar-estado">Aplicar cambio</button></div>
+    </form>
+    {% endif %}
+    {% if puede('tickets.gestionar') %}
+    <h3 style="margin-top:20px">Asignación y SLA</h3>
+    <form method="post" action="{{ url_for('tickets.asignar', id_ticket=t.id_ticket) }}" id="form-asignar">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="fila">
+        <div><label for="id_tecnico_asignado">Técnico</label>
+          <select id="id_tecnico_asignado" name="id_tecnico_asignado"><option value="">— Seleccione —</option>
+            {% for u in tecnicos %}<option value="{{ u.id_usuario }}" {{ 'selected' if u.id_usuario == t.id_tecnico_asignado }}>{{ u.nombre_completo }}</option>{% endfor %}
+          </select></div>
+        <div><label for="fecha_limite">Fecha límite</label><input type="date" id="fecha_limite" name="fecha_limite" value="{{ t.fecha_limite or '' }}"></div>
+      </div>
+      <div class="acciones"><button class="btn btn-sec" type="submit" id="btn-asignar">Guardar asignación</button></div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+<div class="panel" style="margin-top:16px">
+  <h3>Historial de auditoría del ticket</h3>
+  <ul class="timeline" id="historial">
+    {% for a in t.auditorias %}
+    <li><b>{{ (a.estado_anterior | etq) or '—' }} → {{ a.estado_nuevo | etq }}</b> · {{ a.usuario.nombre_completo }}<br>
+      <small>{{ a.fecha_registro.strftime('%Y-%m-%d %H:%M:%S') }} UTC{% if a.notas %} · {{ a.notas }}{% endif %}</small></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
