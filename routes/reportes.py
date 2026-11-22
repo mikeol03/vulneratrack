@@ -24,8 +24,13 @@ def _rango():
     return desde, hasta
 
 
+def _fin_dia(hasta):
+    """'Hasta' es inclusivo: se toma hasta el inicio del día siguiente (exclusivo)."""
+    return hasta + timedelta(days=1)
+
+
 def _eventos(desde, hasta):
-    consulta = Bitacora.query.filter(Bitacora.fecha_registro >= desde, Bitacora.fecha_registro <= hasta)
+    consulta = Bitacora.query.filter(Bitacora.fecha_registro >= desde, Bitacora.fecha_registro < _fin_dia(hasta))
     texto = request.args.get("q", "").strip()
     if texto:
         p = f"%{texto}%"
