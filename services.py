@@ -38,6 +38,10 @@ def parse_cvss(valor) -> Decimal:
         puntaje = Decimal(str(valor).strip())
     except InvalidOperation:
         raise ValidacionError(f"El puntaje CVSS '{valor}' no es numérico.")
+    if not puntaje.is_finite():  # NaN / Infinity
+        raise ValidacionError(f"El puntaje CVSS '{valor}' no es numérico.")
+    if puntaje.as_tuple().exponent < -1:
+        raise ValidacionError(f"El puntaje CVSS {valor} debe tener como máximo un decimal (CVSS v3, ej. 7.5).")
     if puntaje < 0 or puntaje > 10:
         raise ValidacionError(f"El puntaje CVSS {valor} está fuera del rango permitido (0.0 a 10.0).")
     return puntaje
