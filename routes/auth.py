@@ -19,7 +19,7 @@ def login():
     if g.usuario:
         return redirect(url_for("dashboard.index"))
     if request.method == "POST":
-        email = request.form.get("email", "")
+        email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         if not email or not password:
             flash("Ingrese su correo electrónico y contraseña.", "danger")
