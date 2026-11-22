@@ -1,6 +1,6 @@
 /* VulneraTrack — JS sin dependencias externas (funciona sin internet). */
 (function () {
-  const COLORES = { Critica: "#e5484d", Alta: "#f5a524", Media: "#f2cc3d", Baja: "#3ccf91" };
+  const COLORES = { Critica: "#e5484d", Alta: "#f5a524", Media: "#f7e05a", Baja: "#3ccf91" };
   const ETQ = { Critica: "Crítica", "En Analisis": "En Análisis", "En Remediacion": "En Remediación" };
   const COLOR_ESTADO = {
     Abierta: "#3fa7ff", "En Analisis": "#a58cff", "En Remediacion": "#6c4cf5",

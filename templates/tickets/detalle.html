@@ -28,7 +28,8 @@
       <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
       <label for="estado">Nuevo estado</label>
       <select id="estado" name="estado">
-        {% for e in estados if e != t.estado %}<option value="{{ e }}">{{ e | etq }}{{ '' if e in transiciones[t.estado] else ' (no permitido)' }}</option>{% endfor %}
+        {% for e in transiciones[t.estado] %}<option value="{{ e }}">{{ e | etq }}</option>{% endfor %}
+        {% for e in estados if e != t.estado and e not in transiciones[t.estado] %}<option value="{{ e }}">{{ e | etq }} (no permitido)</option>{% endfor %}
       </select>
       <label for="notas">Notas</label>
       <textarea id="notas" name="notas" rows="2" placeholder="Justificación / evidencia de la acción"></textarea>

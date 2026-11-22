@@ -13,7 +13,7 @@
   --azul: #3fa7ff;
   --critica: #e5484d;
   --alta: #f5a524;
-  --media: #f2cc3d;
+  --media: #f7e05a;
   --baja: #3ccf91;
   --ok: #3ccf91;
   --radio: 12px;
@@ -32,6 +32,7 @@ h1, h2, h3 { margin: 0 0 .6rem; font-weight: 650; }
 }
 .marca { display: flex; align-items: center; gap: 8px; font-weight: 750; font-size: 1.2rem; margin-bottom: 26px; color: #fff; text-decoration: none; }
 .marca span b { color: var(--primario-2); }
+.marca svg { width: 30px; height: 30px; flex: none; }
 .nav a {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 9px;
   color: var(--texto-2); text-decoration: none; margin-bottom: 4px; font-weight: 500;
@@ -51,6 +52,7 @@ h1, h2, h3 { margin: 0 0 .6rem; font-weight: 650; }
 /* ---------- Paneles ---------- */
 .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; }
 .panel + .panel { margin-top: 16px; }
+.grid > .panel + .panel, .reportes > .panel + .panel { margin-top: 0; }
 .grid { display: grid; gap: 16px; }
 .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .dos { grid-template-columns: 1fr 1.3fr; margin-top: 16px; }
@@ -67,6 +69,7 @@ h1, h2, h3 { margin: 0 0 .6rem; font-weight: 650; }
   background: var(--primario); transition: .15s;
 }
 .btn:hover { background: var(--primario-2); box-shadow: 0 0 12px rgba(139,108,255,.45); }
+.btn svg { width: 16px; height: 16px; flex: none; }
 .btn-sec { background: transparent; border-color: var(--primario); color: var(--primario-2); }
 .btn-sec:hover { background: rgba(108,76,245,.15); color: #fff; }
 .btn-peligro { background: transparent; border-color: var(--critica); color: #ff7a7e; }
@@ -161,7 +164,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .centro { text-align: center; }
 
 /* ---------- Kanban ---------- */
-.kanban { display: grid; grid-template-columns: repeat(6, minmax(190px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+.kanban { display: grid; grid-template-columns: repeat(6, minmax(175px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
 .columna { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 10px; min-height: 320px; }
 .columna h3 { font-size: .95rem; display: flex; justify-content: space-between; padding: 4px 4px 10px; border-bottom: 1px solid var(--borde); margin-bottom: 10px; }
 .columna h3 .chip { font-size: .72rem; }
