@@ -285,7 +285,7 @@ def procesar_archivo(nombre_archivo: str, contenido: bytes, usuario: Usuario) ->
     for num, fila in enumerate(filas, start=2 if nombre_archivo.lower().endswith(".csv") else 1):
         try:
             with db.session.begin_nested():
-                ticket = registrar_hallazgo(fila, usuario)
+                registrar_hallazgo(fila, usuario)
             resultado["creados"] += 1
         except ValidacionError as e:
             resultado["errores"].append({"fila": num, "cve": fila.get("codigo_cve", ""), "error": str(e)})
