@@ -50,6 +50,15 @@ def eliminar(id_usuario):
     if u.id_usuario == g.usuario.id_usuario:
         flash("No puede eliminar su propia cuenta.", "danger")
         return redirect(url_for("usuarios.lista"))
+    from models import AuditoriaTicket
+
+    if AuditoriaTicket.query.filter_by(id_usuario=u.id_usuario).first():
+        flash(
+            f"No se puede eliminar a {u.email}: tiene registros en la auditoría de tickets. "
+            "Por trazabilidad (RNF-04) el historial debe conservarse.",
+            "danger",
+        )
+        return redirect(url_for("usuarios.lista"))
     email = u.email
     db.session.delete(u)
     registrar_evento("Eliminó usuario", email, commit=False)
