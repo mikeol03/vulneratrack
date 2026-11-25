@@ -1,6 +1,6 @@
 # VulneraTrack
 
-[![CI/CD](https://github.com/USUARIO/vulneratrack/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/USUARIO/vulneratrack/actions/workflows/ci-cd.yml)
+[![CI/CD](https://github.com/mikeol03/vulneratrack/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/mikeol03/vulneratrack/actions/workflows/ci-cd.yml)
 ![Versión](https://img.shields.io/badge/versi%C3%B3n-1.0.0-8b6cff)
 
 Sistema web de gestión y mitigación de vulnerabilidades en infraestructura tecnológica.
@@ -22,7 +22,7 @@ Stack: **Python 3.10+ · Flask 3 · SQLAlchemy 2 · SQLite (por defecto) o MySQL
 | Tickets de remediación | RF-05, RF-06 | Tablero Kanban, transiciones validadas, asignación de técnico, fecha límite / SLA |
 | Dashboard | RF-07 | KPIs en tiempo real (abiertas, críticas, MTTR, activos), distribución CVSS, top 5 activos, abiertas vs. cerradas; se refresca cada 30 s |
 | Auditoría y reportes | RF-08, RF-09, RNF-04 | Bitácora automática de cada acción, filtros por fecha, exportación CSV, PDF y vista imprimible |
-| Usuarios | RF-01 | Alta/baja de usuarios por el Administrador |
+| mikeol03s | RF-01 | Alta/baja de mikeol03s por el Administrador |
 
 ### Roles y permisos
 
@@ -35,7 +35,7 @@ Stack: **Python 3.10+ · Flask 3 · SQLAlchemy 2 · SQLite (por defecto) o MySQL
 | Crear tickets, asignar técnico | ✔ | ✔ | | | |
 | Cambiar estado de tickets | ✔ | ✔ | solo sus tickets: En Remediación → Mitigada | solo → Riesgo Aceptado | |
 | Reportes y bitácora | ✔ | ✔ | | ✔ | ✔ |
-| Gestionar usuarios | ✔ | | | | |
+| Gestionar mikeol03s | ✔ | | | | |
 
 ### Flujo de estados de un ticket
 
@@ -65,7 +65,7 @@ Dependencias de Python (se instalan solas con pip): ver `requirements.txt` (ejec
 
 **Windows (PowerShell o CMD)**
 ```bat
-git clone https://github.com/USUARIO/vulneratrack.git
+git clone https://github.com/mikeol03/vulneratrack.git
 cd vulneratrack
 python -m venv venv
 venv\Scripts\activate
@@ -77,7 +77,7 @@ python app.py
 
 **Linux / macOS**
 ```bash
-git clone https://github.com/USUARIO/vulneratrack.git
+git clone https://github.com/mikeol03/vulneratrack.git
 cd vulneratrack
 python3 -m venv venv
 source venv/bin/activate
@@ -104,7 +104,7 @@ Copie `.env.example` a `.env` y ajuste. **El archivo `.env` nunca se sube a Git.
 | `FLASK_DEBUG` | `1` en desarrollo | Nunca `1` en producción |
 | `SESSION_COOKIE_SECURE` | `0` (`1` en producción) | Cookie solo por HTTPS |
 | `SESSION_MINUTES`, `MAX_LOGIN_ATTEMPTS`, `LOCKOUT_MINUTES`, `MAX_UPLOAD_MB` | `30`, `5`, `5`, `2` | Parámetros de seguridad |
-| `MOSTRAR_CREDENCIALES_DEMO` | `1` (`0` en producción) | Muestra el usuario demo en el login |
+| `MOSTRAR_CREDENCIALES_DEMO` | `1` (`0` en producción) | Muestra el mikeol03 demo en el login |
 
 ### 2.4 Ejecución en modo producción
 
@@ -119,7 +119,7 @@ waitress-serve --port=8000 wsgi:app
 docker compose up -d --build
 ```
 
-### 2.5 Usuarios de prueba (solo datos de demostración)
+### 2.5 mikeol03s de prueba (solo datos de demostración)
 
 | Rol | Correo | Contraseña |
 |---|---|---|
@@ -130,7 +130,7 @@ docker compose up -d --build
 | CISO | ciso@vulneratrack.local | Ciso123! |
 | Auditor | auditor@vulneratrack.local | Auditor123! |
 
-> Son cuentas ficticias de demostración que crea `seed.py`. En una instalación real cambie estas contraseñas o elimine las cuentas desde el módulo de Usuarios.
+> Son cuentas ficticias de demostración que crea `seed.py`. En una instalación real cambie estas contraseñas o elimine las cuentas desde el módulo de mikeol03s.
 
 Datos semilla: 8 activos, 12 vulnerabilidades, 14 tickets en todos los estados con su historial de auditoría y 5 eventos de bitácora.
 
@@ -138,7 +138,7 @@ Datos semilla: 8 activos, 12 vulnerabilidades, 14 tickets en todos los estados c
 
 ## 3. Ejecución con MySQL 8 (opcional)
 
-1. Edite `database/schema_mysql.sql` y reemplace `CAMBIAR_ESTA_PASSWORD` por una contraseña segura (no la suba a Git). Luego cree la base, tablas, índices y el usuario `vt_user`:
+1. Edite `database/schema_mysql.sql` y reemplace `CAMBIAR_ESTA_PASSWORD` por una contraseña segura (no la suba a Git). Luego cree la base, tablas, índices y el mikeol03 `vt_user`:
    ```bash
    mysql -u root -p < database/schema_mysql.sql
    ```
@@ -204,7 +204,7 @@ vulneratrack/
 ├── services.py            # reglas de negocio: CVSS, transiciones, ingesta, bitácora
 ├── security.py            # login, RBAC, CSRF, bloqueo de intentos
 ├── seed.py                # creación de BD + datos semilla
-├── routes/                # auth, dashboard, activos, hallazgos, tickets, reportes, usuarios
+├── routes/                # auth, dashboard, activos, hallazgos, tickets, reportes, mikeol03s
 ├── templates/             # vistas HTML (Jinja2)
 ├── static/css, static/js  # tema oscuro morado/azul, gráficas SVG
 ├── database/              # schema_mysql.sql, seed_mysql.sql, migraciones/
