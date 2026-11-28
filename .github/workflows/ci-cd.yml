@@ -91,7 +91,7 @@ jobs:
   deploy:
     name: Despliegue a Producción (Render)
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     # El environment "production" puede configurarse en GitHub con "Required reviewers"
     # para exigir APROBACIÓN manual antes de desplegar.
